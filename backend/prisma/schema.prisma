@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String      @id @default(cuid())
+  email      String      @unique
+  name       String?
+  passwordHash String
+
+  expenses   Expense[]   @relation("UserExpenses")
+  budgets    Budget[]    @relation("UserBudgets")
+  categories Category[]  @relation("UserCategories")
+  createdAt  DateTime    @default(now())
+}
+
+
+model Category {
+  id       String    @id @default(cuid())
+  name     String
+  icon     String?
+  userId   String
+  user     User      @relation("UserCategories", fields: [userId], references: [id])
+  expenses Expense[] @relation("CategoryExpenses")
+}
+
+model Expense {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation("UserExpenses", fields: [userId], references: [id], map: "Expense_userId_fkey")
+  categoryId String?
+  category   Category? @relation("CategoryExpenses", fields: [categoryId], references: [id], map: "Expense_categoryId_fkey")
+
+  amount    Decimal  @db.Decimal(10, 2)
+  note      String?
+  day       Int
+  month     Int
+  year      Int
+  createdAt DateTime @default(now())
+}
+
+model Budget {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation("UserBudgets", fields: [userId], references: [id])
+  month     Int
+  year      Int
+  amount    Decimal  @db.Decimal(10, 2)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, month, year])
+}

@@ -1,0 +1,38 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-lock.yaml
+
+# Expo / React Native
+.expo/
+.expo-shared/
+dist/
+web-build/
+*.bundle
+
+# TypeScript build outputs
+backend/dist/
+app/dist/
+
+# Logs
+*.log
+logs/
+backend/.vscode/
+app/.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env files
+backend/.env
+app/.env
+.env
+
+# Prisma generated client cache
+backend/node_modules/.prisma/
+
+# Docker volumes (if you map any to local folders)
+docker-data/

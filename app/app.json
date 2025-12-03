@@ -1,0 +1,9 @@
+{
+  "android": {
+    "package": "com.anonymous.smartexpenseapp"
+  },
+  "plugins": [
+    "expo-asset",
+    "expo-font"
+  ]
+}
