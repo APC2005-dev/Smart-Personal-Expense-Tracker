@@ -103,3 +103,10 @@ The app helps users:
 - Fitted a **simple linear regression**:
   ```txt
   predictedMonthlyTotal = slope * cutDay + intercept
+
+### After Cloning in your system
+
+-create a .env file in your backend folder
+-paste this in it:
+DATABASE_URL="mysql://appuser:appuserpassword@localhost:3306/smart_expense_db"
+PORT=4000
